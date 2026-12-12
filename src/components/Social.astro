@@ -31,11 +31,22 @@ const items = [
   {
     items.map(({ label, href, d }) => (
       <li>
-        <a href={href} target="_blank" rel="noopener" aria-label={labels ? undefined : label}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener"
+          aria-label={labels ? undefined : label}
+          title={labels ? undefined : label}
+        >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d={d} />
           </svg>
-          {labels && <span>{label}</span>}
+          {labels && (
+            <>
+              <span>{label}</span>
+              <span class="social-ext" aria-hidden="true">↗</span>
+            </>
+          )}
         </a>
       </li>
     ))

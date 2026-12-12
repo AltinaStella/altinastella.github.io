@@ -13,18 +13,41 @@ const recent = posts.slice(0, 6);
 
 <Base fullHero>
   <div class="wrap">
-    <section class="intro">
-      <Image class="avatar" src={avatar} alt="Altina 的头像" width={144} height={144} />
-      <div>
-        {SITE.intro && <p>{SITE.intro}</p>}
+    <section class="profile" aria-label="简介">
+      <span class="avatar-frame">
+        <Image class="avatar" src={avatar} alt="Altina 的头像" width={160} height={160} />
+      </span>
+      <div class="profile-body">
+        <div class="profile-top">
+          <h2 class="profile-name">{SITE.author}</h2>
+          <a class="profile-about" href={url('about/')}>关于 →</a>
+        </div>
+        {SITE.intro && <p class="profile-motto">{SITE.intro}</p>}
         <Social />
       </div>
     </section>
 
-    <section aria-labelledby="recent-title">
-      <h2 id="recent-title" class="section-title">最近的文章</h2>
-      {recent.length > 0 ? <PostList posts={recent} /> : <p class="empty">还没有文章。</p>}
-      {posts.length > recent.length && <a class="more-link" href={url('blog/')}>查看全部 {posts.length} 篇文章</a>}
+    <section class="home-posts" aria-labelledby="recent-title">
+      <div class="section-head">
+        <h2 id="recent-title" class="section-title">文章</h2>
+        {
+          posts.length > recent.length && (
+            <a class="section-more" href={url('blog/')}>
+              全部 ({posts.length}) →
+            </a>
+          )
+        }
+      </div>
+      {
+        recent.length > 0 ? (
+          <PostList posts={recent} />
+        ) : (
+          <div class="empty-state">
+            <span class="empty-mark" aria-hidden="true">✦</span>
+            <p>暂未发布文章。</p>
+          </div>
+        )
+      }
     </section>
   </div>
 </Base>

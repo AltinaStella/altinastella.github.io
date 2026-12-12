@@ -2,7 +2,7 @@
 import 'katex/dist/katex.min.css';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { formatDate, getPosts, postUrl, readingMinutes, tagUrl, type Post } from '../../lib/posts';
+import { formatDate, getPosts, postUrl, readingMinutes, tagUrl, url, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -28,6 +28,14 @@ const { title, description, pubDate, updatedDate, tags, cover } = post.data;
 <Base title={title} description={description} banner={cover}>
   <article class="post">
     <header class="wrap post-head">
+      <a class="back-link" href={url('blog/')}>← 文章</a>
+      <h1 class="post-title">{title}</h1>
+      {description && <p class="post-desc">{description}</p>}
+      <p class="post-meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && <span>更新于 {formatDate(updatedDate)}</span>}
+        <span>约 {readingMinutes(post.body)} 分钟</span>
+      </p>
       {
         tags.length > 0 && (
           <ul class="tags">
@@ -39,13 +47,6 @@ const { title, description, pubDate, updatedDate, tags, cover } = post.data;
           </ul>
         )
       }
-      <h1 class="post-title">{title}</h1>
-      {description && <p class="post-desc">{description}</p>}
-      <p class="post-meta">
-        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-        {updatedDate && <span>更新于 {formatDate(updatedDate)}</span>}
-        <span>约 {readingMinutes(post.body)} 分钟读完</span>
-      </p>
     </header>
 
     <div class="post-layout">
@@ -73,16 +74,16 @@ const { title, description, pubDate, updatedDate, tags, cover } = post.data;
         <nav class="wrap post-nav" aria-label="更多文章">
           {older ? (
             <a class="post-nav-older" href={postUrl(older)}>
-              <span>上一篇</span>
-              {older.data.title}
+              <span>← 上一篇</span>
+              <strong>{older.data.title}</strong>
             </a>
           ) : (
             <span />
           )}
           {newer && (
             <a class="post-nav-newer" href={postUrl(newer)}>
-              <span>下一篇</span>
-              {newer.data.title}
+              <span>下一篇 →</span>
+              <strong>{newer.data.title}</strong>
             </a>
           )}
         </nav>

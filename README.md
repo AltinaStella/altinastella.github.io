@@ -19,25 +19,24 @@ npm run dev
 ---
 title: 文章标题
 description: 一句话简介
-pubDate: 2026-11-24
+pubDate: 2026-12-11
 tags:
-  - 音游
+  - 随笔
 draft: true   # 写完删掉这一行就会发布
 ---
 
 正文……
 ```
 
-支持代码高亮、`$...$` / `$$...$$` 数学公式、表格和图片。完整写法见本地预览里的「写作示例」草稿（`src/content/blog/writing-guide.md`）。
+支持代码高亮、`$...$` / `$$...$$` 数学公式、表格、目录（3 个以上标题时自动显示）与图片，也可以在 frontmatter 里用 `cover: ./cover.jpg` 为单篇文章指定顶部横幅。
 
 ## 常改的地方
 
 | 想改什么 | 文件 |
 | --- | --- |
-| 站名、标语、社交链接、页脚提示 | `src/site.config.ts` |
-| 首页头像旁的自我介绍 | `src/site.config.ts` 里的 `intro` |
+| 站名、标语、画师署名、社交链接、页脚提示 | `src/site.config.ts` |
+| 首页与关于页头像旁的短句 | `src/site.config.ts` 里的 `intro` |
 | 关于页的自我介绍（Markdown） | `src/about.md` |
-| 关于页的项目列表 | `src/data/projects.ts` |
 | 头像 / 首页头图 | `src/assets/avatar.jpg` / `src/assets/hero-oc.jpg` |
 | 颜色和排版 | `src/styles/global.css` |
 

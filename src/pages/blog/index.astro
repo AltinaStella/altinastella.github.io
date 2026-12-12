@@ -7,17 +7,28 @@ const posts = await getPosts();
 const years = Map.groupBy(posts, (post) => post.data.pubDate.getUTCFullYear());
 ---
 
-<Base title="文章" description="全部文章，按时间排列。">
+<Base title="文章" description="全部文章。">
   <div class="wrap">
-    <h1 class="page-title">文章</h1>
-    <p class="page-lede">共 {posts.length} 篇，按时间排列。</p>
+    <header class="page-head">
+      <h1 class="page-title">文章</h1>
+      {posts.length > 0 && <p class="page-lede">共 {posts.length} 篇</p>}
+    </header>
     {
-      [...years].map(([year, yearPosts]) => (
-        <section class="year-group" aria-labelledby={`y${year}`}>
-          <h2 id={`y${year}`} class="year">{year}</h2>
-          <PostList posts={yearPosts} shortDate />
-        </section>
-      ))
+      posts.length > 0 ? (
+        [...years].map(([year, yearPosts]) => (
+          <section class="year-group" aria-labelledby={`y${year}`}>
+            <h2 id={`y${year}`} class="year">
+              {year}
+            </h2>
+            <PostList posts={yearPosts} shortDate />
+          </section>
+        ))
+      ) : (
+        <div class="empty-state">
+          <span class="empty-mark" aria-hidden="true">✦</span>
+          <p>暂未发布文章。</p>
+        </div>
+      )
     }
   </div>
 </Base>

@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import { url } from '../lib/posts';
 ---
 
-<Base title="找不到页面">
-  <div class="wrap">
-    <h1 class="page-title">找不到这个页面</h1>
-    <p class="page-lede">可能是链接写错了，或者文章换了地址。</p>
+<Base title="404">
+  <div class="wrap not-found">
+    <p class="not-found-code" aria-hidden="true">404</p>
+    <h1 class="page-title">页面不存在</h1>
+    <p class="page-lede">这个地址什么也没有。</p>
     <p class="not-found-links">
-      <a href={url()}>回到首页</a>
-      <a href={url('blog/')}>查看全部文章</a>
+      <a class="btn-link" href={url()}>返回首页</a>
+      <a class="btn-link btn-link--ghost" href={url('blog/')}>文章</a>
     </p>
   </div>
 </Base>

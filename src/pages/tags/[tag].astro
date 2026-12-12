@@ -20,8 +20,11 @@ const { tag, posts } = Astro.props;
 
 <Base title={`#${tag}`} description={`标签为「${tag}」的文章。`}>
   <div class="wrap">
-    <h1 class="page-title">#{tag}</h1>
-    <p class="page-lede">{posts.length} 篇文章。<a href={url('tags/')}>查看所有标签</a></p>
+    <header class="page-head">
+      <a class="back-link" href={url('tags/')}>← 所有标签</a>
+      <h1 class="page-title">#{tag}</h1>
+      <p class="page-lede">共 {posts.length} 篇</p>
+    </header>
     <PostList posts={posts} />
   </div>
 </Base>

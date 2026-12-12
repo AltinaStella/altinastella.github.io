@@ -4,9 +4,28 @@ import { url } from '../lib/posts';
 ---
 
 <footer class="site-footer">
-  <span>© {new Date().getFullYear()} {SITE.author}</span>
-  <a href={url('rss.xml')}>RSS 订阅</a>
-  <span>用 <a href="https://astro.build">Astro</a> 搭建</span>
-  {SITE.heroCredit && <span>{SITE.heroCredit}</span>}
-  {SITE.artNotice && <span>{SITE.artNotice}</span>}
+  <div class="wrap footer-inner">
+    <div class="footer-meta">
+      <span>© {new Date().getFullYear()} {SITE.author}</span>
+      <a href={url('rss.xml')}>RSS</a>
+      {
+        SITE.heroCredit && (
+          <span>
+            头图：
+            {SITE.heroCreditUrl ? (
+              <a href={SITE.heroCreditUrl} target="_blank" rel="noopener">
+                {SITE.heroCredit}
+              </a>
+            ) : (
+              SITE.heroCredit
+            )}
+          </span>
+        )
+      }
+      <span>
+        <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>
+      </span>
+    </div>
+    {SITE.artNotice && <p class="footer-notice">{SITE.artNotice}</p>}
+  </div>
 </footer>

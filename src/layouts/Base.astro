@@ -1,5 +1,6 @@
 ---
 import '@fontsource/noto-serif-sc/600.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
 import '@fontsource/cormorant-garamond/latin-600-italic.css';
 import '../styles/global.css';
 import { getImage, Image } from 'astro:assets';
@@ -13,16 +14,17 @@ import { url } from '../lib/posts';
 interface Props {
   title?: string;
   description?: string;
-  /** 页面顶部横幅用的图，默认是首页头图的一角 */
+  /** 文章自定义的顶部横幅图，不传则内页不显示图片横幅 */
   banner?: ImageMetadata;
-  /** 首页用完整的大头图 */
+  /** 首页使用完整的大头图 */
   fullHero?: boolean;
 }
 
-const { title, description = SITE.description, banner = hero, fullHero = false } = Astro.props;
+const { title, description = SITE.description, banner, fullHero = false } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = await getImage({ src: banner, width: 1200, format: 'jpg' });
+const ogImage = await getImage({ src: banner ?? hero, width: 1200, format: 'jpg' });
+const hasOverlayHeader = fullHero || Boolean(banner);
 ---
 
 <!doctype html>
@@ -36,7 +38,7 @@ const ogImage = await getImage({ src: banner, width: 1200, format: 'jpg' });
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href={url('rss.xml')} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
-    <meta name="theme-color" content="#15122a" />
+    <meta name="theme-color" content="#110e22" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:title" content={title ?? SITE.title} />
@@ -45,20 +47,25 @@ const ogImage = await getImage({ src: banner, width: 1200, format: 'jpg' });
     <meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
-      // 在页面绘制前应用主题，避免闪一下
-      document.documentElement.dataset.theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      // 在页面绘制前应用主题，避免闪烁
+      (function () {
+        const theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f8f6fc' : '#110e22');
+      })();
     </script>
   </head>
-  <body>
+  <body class:list={[{ 'page-plain': !hasOverlayHeader }]}>
     <a class="skip-link" href="#main">跳到正文</a>
-    <Header />
+    <Header overlay={hasOverlayHeader} />
     {
       fullHero ? (
         <section class="hero">
           <Image
             class="hero-img"
             src={hero}
-            alt="Altina 的原创角色：银发少女坐在夜晚窗边的紫色沙发上读书，窗外是新月和星空，身边飞着发光的蝴蝶。"
+            alt="Altina 的原创角色：夜色窗边读书的银发少女"
             widths={[640, 960, 1280, 1600]}
             sizes="100vw"
             loading="eager"
@@ -66,22 +73,26 @@ const ogImage = await getImage({ src: banner, width: 1200, format: 'jpg' });
             draggable="false"
           />
           <div class="hero-text">
-            <h1 class="wordmark">{SITE.title}</h1>
-            <p class="tagline">{SITE.tagline}</p>
+            <div class="hero-inner">
+              <h1 class="wordmark">{SITE.title}</h1>
+              {SITE.tagline && <p class="tagline">{SITE.tagline}</p>}
+            </div>
           </div>
         </section>
       ) : (
-        <div class="banner">
-          <Image
-            class="banner-img"
-            src={banner}
-            alt=""
-            widths={[800, 1600]}
-            sizes="100vw"
-            loading="eager"
-            draggable="false"
-          />
-        </div>
+        banner && (
+          <div class="banner">
+            <Image
+              class="banner-img"
+              src={banner}
+              alt=""
+              widths={[800, 1600]}
+              sizes="100vw"
+              loading="eager"
+              draggable="false"
+            />
+          </div>
+        )
       )
     }
     <main id="main">

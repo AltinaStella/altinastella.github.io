@@ -1,14 +1,16 @@
-// 站点信息：改这里就能改掉全站的名字、简介和社交链接。
+// 站点信息：修改这里即可更新全站的名称、简介与链接。
 export const SITE = {
   title: "Altina's Blog",
   author: 'Altina',
   lang: 'zh-CN',
-  description: '音游、JRPG、Unity。',
-  tagline: '音游 / JRPG / Unity',
-  // 首页头像旁边的一两句自我介绍。留空则只显示社交链接。
-  intro: '',
-  // 首页头图的画师署名，例如 '头图：@某某'。留空则不显示。
-  heroCredit: '',
+  description: 'Altina 的个人博客。',
+  // 首页头图大标题下方的副标题，留空则不显示。
+  tagline: '',
+  // 首页与关于页头像旁的短句，留空则不显示。
+  intro: 'Stellar Stella',
+  // 首页头图的画师署名与主页链接。heroCredit 留空则不显示。
+  heroCredit: '@ZR纸人',
+  heroCreditUrl: 'https://space.bilibili.com/29157595',
   // 页脚的版权提示，留空则不显示。
   artNotice: '头图是原创角色，未经许可请勿转载或二次使用。',
   social: {
